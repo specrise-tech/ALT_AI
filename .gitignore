@@ -1,0 +1,9 @@
+.agent
+.wrangler
+dist/
+.gemini
+node_modules/
+.env
+.ipynb_checkpoints
+*.tmp
+*.log

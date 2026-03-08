@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALT AI - Ашигт Малтмал Хайгуулын Ирээдүй (Урьдчилсан хандалт)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-orange: #F07431;
+            --brand-dark: #1C1F1C;
+            --brand-white: #FFFFFF;
+            --brand-light-bg: #F9FAFB;
+            --brand-gray: #6B7280;
+            --brand-border: #E5E7EB;
+            --neon-pink: #FF006E;
+            --font-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-base);
+            background: var(--brand-white);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Announcement Bar */
+        .announcement {
+            background: var(--brand-orange);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 34px;
+            /* Adjust for announcement bar */
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--brand-border);
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--brand-dark);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-btn {
+            padding: 0.625rem 1.25rem;
+            background: var(--brand-orange);
+            color: var(--brand-white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            background: #E06625;
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12rem 2rem 6rem;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #FFF4ED;
+            color: var(--brand-orange);
+            border: 1px solid var(--brand-orange);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin: 0 auto 2rem;
+            max-width: 1000px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--brand-gray);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-image-container {
+            position: relative;
+            margin: 4rem auto 0;
+            max-width: 1100px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+            background: var(--brand-dark);
+        }
+
+        .hero-image {
+            width: 100%;
+            display: block;
+            opacity: 0.9;
+        }
+
+        /* Roadmap Section */
+        .roadmap-section {
+            padding: 10rem 0;
+            background: var(--brand-light-bg);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .roadmap-card {
+            background: var(--brand-white);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--brand-border);
+            position: relative;
+        }
+
+        .roadmap-card.active {
+            border-color: var(--brand-orange);
+            box-shadow: 0 20px 40px rgba(240, 116, 49, 0.05);
+        }
+
+        .roadmap-card.active::before {
+            content: 'ОДОО ХӨГЖҮҮЛЭГДЭЖ БУЙ';
+            position: absolute;
+            top: -12px;
+            left: 3rem;
+            background: var(--brand-orange);
+            color: white;
+            padding: 2px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            border-radius: 4px;
+        }
+
+        .roadmap-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--brand-dark);
+        }
+
+        .roadmap-card p {
+            color: var(--brand-gray);
+            font-size: 0.9375rem;
+        }
+
+        .card-image {
+            width: calc(100% + 6rem);
+            height: 160px;
+            margin: -3rem -3rem 2rem -3rem;
+            object-fit: cover;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .roadmap-card:hover .card-image {
+            opacity: 1;
+        }
+
+        /* Three Steps Section */
+        .steps-section {
+            padding: 10rem 0;
+            background: var(--brand-white);
+        }
+
+        .step-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            margin-bottom: 10rem;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            font-weight: 800;
+            color: var(--brand-orange);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .step-text h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-text p {
+            font-size: 1.125rem;
+            color: var(--brand-gray);
+            margin-bottom: 2rem;
+        }
+
+        .step-image-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-image {
+            width: 100%;
+            display: block;
+        }
+
+        /* Dark Section */
+        .dark-section {
+            background: var(--brand-dark);
+            color: var(--brand-white);
+            padding: 10rem 0;
+            text-align: center;
+        }
+
+        .dark-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        /* Lead Capture */
+        .lead-capture {
+            max-width: 500px;
+            margin: 4rem auto 0;
+        }
+
+        .waitlist-form {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .waitlist-form input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .waitlist-form button {
+            background: var(--brand-orange);
+            color: white;
+            border: none;
+            padding: 0 2rem;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--brand-dark);
+            padding: 6rem 0;
+            text-align: center;
+            color: var(--brand-gray);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animations */
+        [data-aos] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-aos].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1000px) {
+
+            .roadmap-grid,
+            .step-item {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                top: 0;
+            }
+
+            .announcement {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="announcement">🚀 ALT AI ХӨГЖҮҮЛЭЛТИЙН ШАТАНДАА ЯВЖ БАЙНА — УРЬДЧИЛСАН ХАНДАЛТЫН ТҮҮХЭЭ ЭХЛҮҮЛЭЭРЭЙ</div>
+
+    <header>
+        <nav>
+            <div class="logo">✦ ALT AI</div>
+            <div class="nav-links">
+                <button class="cta-btn" onclick="scrollToWaitlist()">Waitlist-д нэгдэх</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="badge" data-aos>AI-д суурилсан хайгуулын платформ</div>
+        <h1 data-aos>Илүү хурдан. Илүү хямд.<br>Илүү ухаалаг хайгуул.</h1>
+        <p data-aos>Бид хиймэл оюун ухаан, хиймэл дагуулын өгөгдөл болон геологийн анализыг нэгтгэсэн Монголын анхны
+            ухаалаг хайгуулын SaaS платформыг хөгжүүлж байна.</p>
+        <button class="cta-btn" style="padding: 1rem 2.5rem; font-size: 1rem;" data-aos
+            onclick="scrollToWaitlist()">Урьдчилсан хандалт авах</button>
+
+        <div class="hero-image-container" data-aos>
+            <img src="https://cdn.prod.website-files.com/6787b60d6e8383c2fef24122/67bf42023f9a1c55bd48c461_vrify-dora-homepage-feature.png"
+                alt="ALT AI Roadmap Visualization" class="hero-image">
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="roadmap-section">
+        <div class="container">
+            <div class="section-header" data-aos>
+                <span class="step-label">Хөгжүүлэлтийн Төлөвлөгөө</span>
+                <h2>Бидний Алсын Хараа</h2>
+            </div>
+
+            <div class="roadmap-grid">
+                <div class="roadmap-card active" data-aos>
+                    <img src="https://cdn.prod.website-files.com/6787b60d6e8383c2fef24122/67a4079d95fd55ce3169a66e_57e885086b8015c14b877fa70224a04f_VRIFY_Mineral%20Exploration_Discovery_Geologist-min.webp"
+                        class="card-image" alt="Phase 1">
+                    <h3>2026 Q1: Өгөгдлийн Синтез</h3>
+                    <p>Түүхэн болон орчин үеийн геологийн өгөгдлийг нэгтгэх, стандартчилах систем.</p>
+                </div>
+                <div class="roadmap-card" data-aos>
+                    <img src="https://cdn.prod.website-files.com/6787b60d6e8383c2fef24122/67acf8dc377cfc5da167b941_vrify-area-of-interest.webp"
+                        class="card-image" alt="Phase 2">
+                    <h3>2026 Q2: AI Модель Хайлтын</h3>
+                    <p>Машин сургалтын алгоритм ашиглан эрдэсжилтийн магадлалтай бүсүүдийг тодорхойлох.</p>
+                </div>
+                <div class="roadmap-card" data-aos>
+                    <img src="https://cdn.prod.website-files.com/6787b60d6e8383c2fef24122/68c87a109141ce6abe8d4d84_VRIFY_Viz_Presentation-resized.jpeg"
+                        class="card-image" alt="Phase 3">
+                    <h3>2026 Q3: 3D Дүрслэл</h3>
+                    <p>Хайгуулын үр дүнг хөрөнгө оруулагчдад ойлгомжтой 3D хэлбэрээр үзүүлэх интерфэйс.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="steps-section" style="background: #fdfdfd; border-top: 1px solid var(--brand-border);">
+        <div class="container">
+            <div class="section-header" data-aos>
+                <span class="step-label">Мэргэжлийн Үйлчилгээ</span>
+                <h2>AI-д бэлэн өгөгдлийг бид бэлтгэнэ.</h2>
+                <p style="max-width: 800px; margin: 1rem auto; color: var(--brand-gray);">Таны AI аялал эндээс эхэлнэ.
+                    Бид таны түүхэн болон эмх замбараагүй өгөгдлийг цэгцэлж, AI хайлтад бэлэн болгоход тусалдаг.</p>
+            </div>
+
+            <div class="roadmap-grid">
+                <div class="roadmap-card" data-aos>
+                    <img src="https://cdn.prod.website-files.com/6798e3ab1cbea2e4573bbbe9/692f4793bba929765fe25f27_Data%20Discipline-Header.jpg"
+                        class="card-image" alt="Digitization">
+                    <h3>Өгөгдөл Дижиталчлах</h3>
+                    <p>Цаасан тайлан, хуучин зураг болон архивын материалыг дижитал формат руу хөрвүүлэх.</p>
+                </div>
+                <div class="roadmap-card" data-aos>
+                    <img src="https://cdn.prod.website-files.com/6787b60d6e8383c2fef24122/67abd053aa3031161bba61d3_fe3d595831c9fb30b64caca7962dc272_iStock-896157870-min.webp"
+                        class="card-image" alt="Standardization">
+                    <h3>Стандартчилал</h3>
+                    <p>Төрөл бүрийн форматтай өгөгдлийг нэгдсэн системд оруулж, зөрүүг арилгах.</p>
+                </div>
+                <div class="roadmap-card" data-aos>
+                    <img src="https://cdn.prod.website-files.com/6798e3ab1cbea2e4573bbbe9/6914f434dfd4988880f17629_Header%20-%20Matthew%20Bodnar%20PhD%20Article.png"
+                        class="card-image" alt="Audit">
+                    <h3>Хайгуулын Аудит</h3>
+                    <p>Одоо байгаа өгөгдөлд дүн шинжилгээ хийж, AI хайлтад хэр бэлэн байгааг үнэлэх.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section class="steps-section">
+        <div class="container">
+            <div class="step-item" data-aos>
+                <div class="step-text">
+                    <span class="step-label">Асуудал</span>
+                    <h2>Уламжлалт арга барил удаан, зардал ихтэй байна.</h2>
+                    <p>Геологийн өгөгдөл маш их боловч тэдгээрийг нэгтгэн дүгнэхэд маш их цаг хугацаа шаардагдаж байна.
+                        ALT AI энэ асуудлыг шийдэхээр ажиллаж байна.</p>
+                </div>
+                <div class="step-image-container">
+                    <img src="https://cdn.prod.website-files.com/6787b60d6e8383c2fef24122/67acf437aa92b004fd007b21_3913c6c4e24edb9e6984bac64cb7395a_vrify-data-stack.webp"
+                        alt="Old vs New Data" class="step-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dark-section" id="waitlist-section">
+        <div class="container">
+            <h2 data-aos>Хөгжүүлэлтийн явцаас хоцрохгүй байх.</h2>
+            <p style="color: #9CA3AF; font-size: 1.25rem;" data-aos>Бид удахгүй бета туршилтаа эхлүүлнэ. Та анхны
+                хэрэглэгчдийн нэг болоорой.</p>
+
+            <div class="lead-capture" data-aos>
+                <form class="waitlist-form"
+                    onsubmit="event.preventDefault(); alert('Танд баярлалаа! Бид удахгүй холбогдох болно.');">
+                    <input type="email" placeholder="Таны имэйл хаяг" required>
+                    <button type="submit">Нэгдэх</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem;">✦ ALT AI</div>
+            <p>© 2026 ALT AI (In-Development). Бүх эрх хуулиар хамгаалагдсан.</p>
+            <p style="font-size: 0.75rem; margin-top: 1rem;">Энэхүү платформ нь одоогоор хөгжүүлэлтийн шатандаа яваа
+                бөгөөд зөвхөн урьдчилсан хандалт өгөх боломжтой.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+
+        function scrollToWaitlist() {
+            document.getElementById('waitlist-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
